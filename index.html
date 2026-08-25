@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>00void — Blox Fruits Services</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --bg:#05070c;
+ --panel:rgba(10,15,25,.82);
+ --panel2:rgba(15,22,35,.9);
+ --line:rgba(255,255,255,.09);
+ --blue:#35aaff;
+ --blue2:#087cf0;
+ --text:#f4f7fb;
+ --muted:#8995a7;
+ --green:#40e69a;
+ --red:#ff5e70;
+ --yellow:#ffc857;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+#backgroundVideo{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ z-index:-5;
+ background:#05070c;
+}
+
+#darkOverlay{
+ position:fixed;
+ inset:0;
+ z-index:-4;
+ background:
+ linear-gradient(
+ rgba(2,5,12,.60),
+ rgba(2,5,12,.92)
+ );
+}
+
+#glow{
+ position:fixed;
+ inset:0;
+ z-index:-3;
+ pointer-events:none;
+ background:
+ radial-gradient(
+ circle at 50% 20%,
+ rgba(0,145,255,.20),
+ transparent 48%
+ );
+}
+
+/* NAV */
+
+nav{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ height:68px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:0 7%;
+ background:rgba(4,8,15,.78);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(16px);
+ z-index:1000;
+}
+
+.logo{
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+
+.logo span{color:var(--blue)}
+
+.navlinks{
+ display:flex;
+ gap:25px;
+}
+
+.navlinks a{
+ color:#aeb9c8;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:700;
+ transition:.2s;
+}
+
+.navlinks a:hover{color:var(--blue)}
+
+/* SOUND */
+
+#soundBtn{
+ position:fixed;
+ right:18px;
+ bottom:18px;
+ z-index:999;
+ border:1px solid rgba(53,170,255,.3);
+ background:rgba(5,12,22,.9);
+ color:white;
+ padding:11px 15px;
+ border-radius:10px;
+ cursor:pointer;
+ font-weight:700;
+}
+
+/* HERO */
+
+.hero{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:120px 20px 80px;
+}
+
+.heroInner{max-width:900px}
+
+.badge{
+ display:inline-block;
+ padding:8px 15px;
+ border:1px solid rgba(53,170,255,.35);
+ background:rgba(53,170,255,.08);
+ color:#59b8ff;
+ border-radius:50px;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1px;
+ margin-bottom:24px;
+}
+
+.hero h1{
+ font-size:clamp(70px,14vw,150px);
+ line-height:.86;
+ letter-spacing:-8px;
+ font-weight:950;
+ background:linear-gradient(135deg,#fff,#43adff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.hero h2{
+ margin-top:28px;
+ font-size:clamp(19px,3.5vw,32px);
+}
+
+.hero p{
+ max-width:650px;
+ margin:18px auto;
+ color:var(--muted);
+ line-height:1.7;
+}
+
+.buttons{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:30px;
+}
+
+.btn{
+ padding:14px 22px;
+ border-radius:10px;
+ text-decoration:none;
+ font-size:13px;
+ font-weight:800;
+ transition:.2s;
+}
+
+.primary{
+ color:white;
+ background:var(--blue2);
+}
+
+.primary:hover{
+ transform:translateY(-3px);
+ background:#1590ff;
+}
+
+.secondary{
+ color:#d8e1ec;
+ background:rgba(255,255,255,.06);
+ border:1px solid var(--line);
+}
+
+.secondary:hover{
+ background:rgba(255,255,255,.1);
+}
+
+/* GENERAL */
+
+section{padding:95px 7%}
+
+.sectionTitle{
+ text-align:center;
+ max-width:720px;
+ margin:0 auto 45px;
+}
+
+.smallTitle{
+ color:var(--blue);
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+
+.sectionTitle h2{
+ font-size:clamp(32px,5vw,50px);
+ margin-top:10px;
+}
+
+.sectionTitle p{
+ margin-top:12px;
+ color:var(--muted);
+ line-height:1.7;
+ font-size:14px;
+}
+
+/* SERVICES */
+
+.serviceGrid{
+ max-width:1200px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+ gap:18px;
+}
+
+.card{
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:18px;
+ padding:27px;
+ backdrop-filter:blur(12px);
+ transition:.25s;
+}
+
+.card:hover{
+ transform:translateY(-5px);
+ border-color:rgba(53,170,255,.3);
+}
+
+.cardIcon{
+ width:44px;
+ height:44px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:11px;
+ background:rgba(53,170,255,.1);
+ margin-bottom:18px;
+}
+
+.card h3{
+ font-size:20px;
+ margin-bottom:10px;
+}
+
+.card p{
+ color:var(--muted);
+ line-height:1.65;
+ font-size:14px;
+}
+
+.serviceList{
+ list-style:none;
+ margin-top:17px;
+}
+
+.serviceList li{
+ padding:8px 0;
+ border-bottom:1px solid rgba(255,255,255,.05);
+ color:#bdc7d4;
+ font-size:13px;
+}
+
+.check{color:var(--green);margin-right:7px}
+
+.unavailable{
+ color:#ff6878!important;
+ margin-top:16px!important;
+}
+
+/* RACES */
+
+.raceGrid{
+ max-width:1000px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:14px;
+}
+
+.race{
+ text-align:center;
+ padding:24px 15px;
+ border-radius:14px;
+ background:var(--panel);
+ border:1px solid var(--line);
+}
+
+.race h3{font-size:17px}
+.race p{
+ margin-top:7px;
+ color:var(--muted);
+ font-size:12px;
+}
+
+/* TRADING */
+
+.tradeSection{
+ background:rgba(2,5,10,.25);
+}
+
+.tradeContainer{
+ max-width:1250px;
+ margin:auto;
+}
+
+.searchWrap{
+ position:relative;
+ max-width:750px;
+ margin:0 auto 20px;
+}
+
+#search{
+ width:100%;
+ padding:16px 18px;
+ border-radius:11px;
+ border:1px solid var(--line);
+ outline:none;
+ background:rgba(7,12,21,.95);
+ color:white;
+ font-size:14px;
+}
+
+#search:focus{
+ border-color:var(--blue);
+}
+
+#results{
+ position:absolute;
+ top:57px;
+ left:0;
+ width:100%;
+ background:#09111d;
+ border:1px solid var(--line);
+ border-radius:10px;
+ overflow:hidden;
+ z-index:50;
+}
+
+.resultItem{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:13px 15px;
+ cursor:pointer;
+ border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.resultItem:hover{
+ background:rgba(53,170,255,.12);
+}
+
+.resultLeft strong{
+ display:block;
+ font-size:13px;
+}
+
+.resultLeft small{
+ color:#718094;
+ font-size:10px;
+}
+
+.resultValue{
+ color:#43adff;
+ font-size:12px;
+ font-weight:800;
+}
+
+.categoryButtons{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:20px auto 25px;
+}
+
+.catBtn{
+ padding:9px 14px;
+ border-radius:8px;
+ border:1px solid var(--line);
+ background:rgba(255,255,255,.04);
+ color:#9ca9b8;
+ cursor:pointer;
+ font-size:11px;
+ font-weight:800;
+}
+
+.catBtn.active{
+ color:white;
+ background:rgba(53,170,255,.16);
+ border-color:rgba(53,170,255,.35);
+}
+
+.tradeBoards{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+}
+
+.tradeBoard{
+ min-height:350px;
+ padding:22px;
+ border-radius:17px;
+ background:var(--panel2);
+ border:1px solid var(--line);
+}
+
+.tradeBoardHeader{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:15px;
+}
+
+.tradeBoardHeader h3{font-size:17px}
+
+.clearBtn{
+ border:0;
+ color:#ff7b88;
+ background:rgba(255,70,90,.08);
+ padding:7px 9px;
+ border-radius:7px;
+ cursor:pointer;
+}
+
+.offer{
+ min-height:220px;
+}
+
+.empty{
+ min-height:200px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:#637083;
+ border:1px dashed rgba(255,255,255,.09);
+ border-radius:10px;
+ font-size:12px;
+}
+
+.tradeItem{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:12px;
+ background:rgba(255,255,255,.035);
+ border-radius:9px;
+ margin-bottom:7px;
+}
+
+.tradeName{
+ font-weight:700;
+ font-size:13px;
+}
+
+.tradeType{
+ color:#66778b;
+ font-size:9px;
+ margin-top:3px;
+ text-transform:uppercase;
+}
+
+.tradeItemValue{
+ margin-left:auto;
+ color:#42aeff;
+ font-size:12px;
+ font-weight:800;
+}
+
+.removeBtn{
+ width:25px;
+ height:25px;
+ border:0;
+ border-radius:6px;
+ color:#ff6d7b;
+ background:rgba(255,60,80,.1);
+ cursor:pointer;
+}
+
+.totalRow{
+ margin-top:15px;
+ padding-top:13px;
+ border-top:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ color:#8997a8;
+ font-size:12px;
+}
+
+.totalRow strong{color:white}
+
+.tradeResult{
+ margin-top:18px;
+ padding:25px;
+ text-align:center;
+ border-radius:16px;
+ background:var(--panel);
+ border:1px solid var(--line);
+}
+
+.resultWord{
+ font-size:34px;
+ font-weight:950;
+}
+
+.win{color:var(--green)}
+.fair{color:var(--yellow)}
+.loss{color:var(--red)}
+
+#difference{
+ margin-top:8px;
+ color:#7f8c9e;
+ font-size:12px;
+}
+
+/* CONTACT */
+
+.contactBox{
+ max-width:800px;
+ margin:auto;
+ padding:50px 30px;
+ text-align:center;
+ background:var(--panel);
+ border:1px solid rgba(53,170,255,.18);
+ border-radius:20px;
+}
+
+.contactBox h2{
+ font-size:38px;
+ margin-top:10px;
+}
+
+.contactBox p{
+ color:var(--muted);
+ margin-top:12px;
+ line-height:1.7;
+}
+
+.robloxName{
+ display:inline-block;
+ margin-top:25px;
+ padding:14px 24px;
+ border-radius:10px;
+ color:#54b7ff;
+ background:rgba(53,170,255,.08);
+ border:1px solid rgba(53,170,255,.25);
+ font-size:18px;
+ font-weight:900;
+}
+
+/* FOOTER */
+
+footer{
+ text-align:center;
+ padding:30px;
+ color:#5f6c7c;
+ font-size:11px;
+ border-top:1px solid var(--line);
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+ nav{padding:0 5%}
+
+ .navlinks{display:none}
+
+ section{padding:75px 5%}
+
+ .tradeBoards{grid-template-columns:1fr}
+
+ .hero h1{letter-spacing:-4px}
+
+}
+</style>
+</head>
+
+<body>
+
+<video
+ id="backgroundVideo"
+ autoplay
+ muted
+ loop
+ playsinline
+ preload="auto">
+ <source src="background.mp4" type="video/mp4">
+</video>
+
+<div id="darkOverlay"></div>
+<div id="glow"></div>
+
+
+<nav>
+
+ <div class="logo">
+  00<span>VOID</span>
+ </div>
+
+ <div class="navlinks">
+  <a href="#services">Services</a>
+  <a href="#races">V4</a>
+  <a href="#trading">Trading</a>
+  <a href="#contact">Contact</a>
+ </div>
+
+</nav>
+
+
+<button id="soundBtn">
+ 🔇 Enable Sound
+</button>
+
+
+<section class="hero">
+
+ <div class="heroInner">
+
+  <div class="badge">
+   BLOX FRUITS SERVICES
+  </div>
+
+  <h1>00VOID</h1>
+
+  <h2>
+   Raids • Sea Events • Dungeons • V4 • Trading
+  </h2>
+
+  <p>
+   Blox Fruits assistance for raids, sea events,
+   dungeon runs, race progression and trade checking.
+  </p>
+
+  <div class="buttons">
+
+   <a class="btn primary" href="#services">
+    View Services
+   </a>
+
+   <a class="btn secondary" href="#trading">
+    Trade Checker
+   </a>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<section id="services">
+
+ <div class="sectionTitle">
+
+  <div class="smallTitle">SERVICES</div>
+
+  <h2>What I Can Do</h2>
+
+  <p>
+   Need help with progression, farming or trading?
+   Check the available services below.
+  </p>
+
+ </div>
+
+
+ <div class="serviceGrid">
+
+
+  <div class="card">
+
+   <div class="cardIcon">⚔</div>
+
+   <h3>Raids</h3>
+
+   <p>
+    I can solo the available fruit raids and
+    help you complete raid runs.
+   </p>
+
+   <ul class="serviceList">
+    <li><span class="check">✓</span> Flame</li>
+    <li><span class="check">✓</span> Ice</li>
+    <li><span class="check">✓</span> Sand</li>
+    <li><span class="check">✓</span> Dark</li>
+    <li><span class="check">✓</span> Light</li>
+    <li><span class="check">✓</span> Magma</li>
+    <li><span class="check">✓</span> Quake</li>
+    <li><span class="check">✓</span> Buddha</li>
+    <li><span class="check">✓</span> Spider</li>
+    <li><span class="check">✓</span> Love</li>
+    <li><span class="check">✓</span> Phoenix</li>
+    <li><span class="check">✓</span> Sound</li>
+    <li><span class="check">✓</span> Portal</li>
+    <li><span class="check">✓</span> Blizzard</li>
+    <li><span class="check">✓</span> Rumble</li>
+   </ul>
+
+   <p class="unavailable">
+    Phoenix Raid is NOT currently available.
+   </p>
+
+  </div>
+
+
+  <div class="card">
+
+   <div class="cardIcon">🏰</div>
+
+   <h3>Dungeons</h3>
+
+   <p>
+    I can help with dungeon clears and
+    repeated dungeon runs.
+   </p>
+
+   <ul class="serviceList">
+    <li><span class="check">✓</span> Dungeon Runs</li>
+    <li><span class="check">✓</span> Dungeon Assistance</li>
+    <li><span class="check">✓</span> Multiple Runs</li>
+    <li><span class="check">✓</span> Reward Farming</li>
+   </ul>
+
+  </div>
+
+
+  <div class="card">
+
+   <div class="cardIcon">🌊</div>
+
+   <h3>Sea Events</h3>
+
+   <p>
+    Sea event assistance and farming.
+   </p>
+
+   <ul class="serviceList">
+    <li><span class="check">✓</span> Sea Beasts</li>
+    <li><span class="check">✓</span> Ship Events</li>
+    <li><span class="check">✓</span> Sea Event Farming</li>
+    <li><span class="check">✓</span> Sea Activities</li>
+   </ul>
+
+   <p class="unavailable">
+    Leviathan is NOT currently available.
+   </p>
+
+  </div>
+
+
+  <div class="card">
+
+   <div class="cardIcon">◆</div>
+
+   <h3>Race Progression</h3>
+
+   <p>
+    Assistance with V2, V3 and V4 progression.
+   </p>
+
+   <ul class="serviceList">
+    <li><span class="check">✓</span> Race V2</li>
+    <li><span class="check">✓</span> Race V3</li>
+    <li><span class="check">✓</span> Race V4</li>
+    <li><span class="check">✓</span> V4 Trials</li>
+    <li><span class="check">✓</span> V4 Progression</li>
+   </ul>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<section id="races">
+
+ <div class="sectionTitle">
+
+  <div class="smallTitle">RACE PROGRESSION</div>
+
+  <h2>All V4 Races</h2>
+
+  <p>
+   I can help with V2, V3 and V4 progression
+   for the available races.
+  </p>
+
+ </div>
+
+
+ <div class="raceGrid">
+
+  <div class="race">
+   <h3>Human</h3>
+   <p>V2 • V3 • V4</p>
+  </div>
+
+  <div class="race">
+   <h3>Shark</h3>
+   <p>V2 • V3 • V4</p>
+  </div>
+
+  <div class="race">
+   <h3>Angel</h3>
+   <p>V2 • V3 • V4</p>
+  </div>
+
+  <div class="race">
+   <h3>Rabbit</h3>
+   <p>V2 • V3 • V4</p>
+  </div>
+
+  <div class="race">
+   <h3>Ghoul</h3>
+   <p>V2 • V3 • V4</p>
+  </div>
+
+  <div class="race">
+   <h3>Cyborg</h3>
+   <p>V2 • V3 • V4</p>
+  </div>
+
+ </div>
+
+</section>
+
+
+<section id="trading" class="tradeSection">
+
+ <div class="sectionTitle">
+
+  <div class="smallTitle">TRADING</div>
+
+  <h2>Trade Value Checker</h2>
+
+  <p>
+   Select physical fruits, permanent fruits or
+   game passes and compare their community trading values.
+  </p>
+
+ </div>
+
+
+ <div class="tradeContainer">
+
+  <div class="searchWrap">
+
+   <input
+    id="search"
+    placeholder="Search Dragon, Permanent Kitsune, Dark Blade..."
+    autocomplete="off">
+
+   <div id="results"></div>
+
+  </div>
+
+
+  <div class="categoryButtons">
+
+   <button class="catBtn active" data-cat="All">
+    All
+   </button>
+
+   <button class="catBtn" data-cat="Physical">
+    Physical Fruits
+   </button>
+
+   <button class="catBtn" data-cat="Permanent">
+    Permanent Fruits
+   </button>
+
+   <button class="catBtn" data-cat="Gamepass">
+    Game Passes
+   </button>
+
+  </div>
+
+
+  <div class="tradeBoards">
+
+
+   <div class="tradeBoard">
+
+    <div class="tradeBoardHeader">
+
+     <h3>Your Offer</h3>
+
+     <button
+      class="clearBtn"
+      onclick="clearSide('your')">
+      Clear
+     </button>
+
+    </div>
+
+    <div id="yourOffer" class="offer"></div>
+
+    <div class="totalRow">
+     <span>Total Value</span>
+     <strong id="yourTotal">0</strong>
+    </div>
+
+   </div>
+
+
+   <div class="tradeBoard">
+
+    <div class="tradeBoardHeader">
+
+     <h3>Their Offer</h3>
+
+     <button
+      class="clearBtn"
+      onclick="clearSide('their')">
+      Clear
+     </button>
+
+    </div>
+
+    <div id="theirOffer" class="offer"></div>
+
+    <div class="totalRow">
+     <span>Total Value</span>
+     <strong id="theirTotal">0</strong>
+    </div>
+
+   </div>
+
+  </div>
+
+
+  <div class="tradeResult">
+
+   <div id="tradeResult" class="resultWord fair">
+    FAIR
+   </div>
+
+   <div id="difference">
+    Add items to both sides to check the trade.
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<section id="contact">
+
+ <div class="contactBox">
+
+  <div class="smallTitle">
+   CONTACT
+  </div>
+
+  <h2>Need a Service?</h2>
+
+  <p>
+   Contact me on Roblox for raids, sea events,
+   dungeons, V2/V3/V4 assistance or other services.
+  </p>
+
+  <div class="robloxName">
+   Roblox: 00void
+  </div>
+
+  <p>
+   Send a friend request and tell me what you need.
+  </p>
+
+ </div>
+
+</section>
+
+
+<footer>
+
+ © 2026 00void — Blox Fruits Services
+
+ <br><br>
+
+ Community-made service website.
+ Not affiliated with Roblox or Blox Fruits.
+
+</footer>
+
+
+<script>
+
+/* =========================================================
+BACKGROUND VIDEO
+========================================================= */
+
+const bgVideo =
+document.getElementById("backgroundVideo");
+
+const soundBtn =
+document.getElementById("soundBtn");
+
+bgVideo.muted=true;
+
+bgVideo.play().catch(()=>{});
+
+soundBtn.onclick=()=>{
+
+ if(bgVideo.muted){
+
+  bgVideo.muted=false;
+  bgVideo.volume=.3;
+
+  bgVideo.play();
+
+  soundBtn.textContent="🔊 Sound On";
+
+ }else{
+
+  bgVideo.muted=true;
+
+  soundBtn.textContent="🔇 Enable Sound";
+
+ }
+
+};
+
+
+/* =========================================================
+TRADING DATABASE
+========================================================= */
+
+const database=[
+
+
+/* ================= PERMANENT ================= */
+
+{name:"Permanent Dragon (West/East)",value:7150000000,cat:"Permanent",robux:"5,000 Robux"},
+
+{name:"Permanent Kitsune",value:4600000000,cat:"Permanent",robux:"4,000 Robux"},
+
+{name:"Permanent Yeti",value:3900000000,cat:"Permanent",robux:"3,000 Robux"},
+
+{name:"Permanent Tiger",value:3800000000,cat:"Permanent",robux:"3,000 Robux"},
+
+{name:"Permanent Gas",value:3100000000,cat:"Permanent"},
+
+{name:"Permanent Spirit",value:2900000000,cat:"Permanent"},
+
+{name:"Permanent Venom",value:2750000000,cat:"Permanent"},
+
+{name:"Permanent Dough",value:2600000000,cat:"Permanent"},
+
+{name:"Permanent T-Rex",value:2350000000,cat:"Permanent",robux:"2,350 Robux"},
+
+{name:"Permanent Mammoth",value:2350000000,cat:"Permanent",robux:"2,350 Robux"},
+
+{name:"Permanent Control",value:2200000000,cat:"Permanent",robux:"4,000 Robux"},
+
+{name:"Permanent Shadow",value:2100000000,cat:"Permanent"},
+
+{name:"Permanent Gravity",value:1900000000,cat:"Permanent"},
+
+{name:"Permanent Blizzard",value:2250000000,cat:"Permanent"},
+
+{name:"Permanent Portal",value:2000000000,cat:"Permanent",robux:"2,000 Robux"},
+
+{name:"Permanent Rumble",value:1950000000,cat:"Permanent"},
+
+{name:"Permanent Buddha",value:2400000000,cat:"Permanent"},
+
+{name:"Permanent Sound",value:1900000000,cat:"Permanent"},
+
+{name:"Permanent Phoenix",value:1850000000,cat:"Permanent",robux:"2,000 Robux"},
+
+{name:"Permanent Spider",value:1700000000,cat:"Permanent"},
+
+{name:"Permanent Love",value:1650000000,cat:"Permanent"},
+
+{name:"Permanent Quake",value:1500000000,cat:"Permanent"},
+
+{name:"Permanent Magma",value:1300000000,cat:"Permanent"},
+
+{name:"Permanent Light",value:1100000000,cat:"Permanent"},
+
+{name:"Permanent Rubber",value:900000000,cat:"Permanent"},
+
+{name:"Permanent Ghost",value:850000000,cat:"Permanent"},
+
+{name:"Permanent Barrier",value:700000000,cat:"Permanent"},
+
+{name:"Permanent Diamond",value:600000000,cat:"Permanent"},
+
+{name:"Permanent Dark",value:650000000,cat:"Permanent"},
+
+{name:"Permanent Sand",value:550000000,cat:"Permanent"},
+
+{name:"Permanent Ice",value:750000000,cat:"Permanent"},
+
+{name:"Permanent Falcon",value:400000000,cat:"Permanent"},
+
+{name:"Permanent Flame",value:450000000,cat:"Permanent"},
+
+{name:"Permanent Smoke",value:300000000,cat:"Permanent"},
+
+{name:"Permanent Spike",value:180000000,cat:"Permanent"},
+
+{name:"Permanent Spring",value:160000000,cat:"Permanent"},
+
+{name:"Permanent Chop",value:150000000,cat:"Permanent"},
+
+{name:"Permanent Spin",value:120000000,cat:"Permanent"},
+
+{name:"Permanent Rocket",value:100000000,cat:"Permanent"},
+
+{name:"Permanent Bomb",value:80000000,cat:"Permanent"},
+
+
+/* ================= PHYSICAL ================= */
+
+{name:"West Dragon",value:3910000000,cat:"Physical"},
+
+{name:"East Dragon",value:3360000000,cat:"Physical"},
+
+{name:"Kitsune",value:640000000,cat:"Physical"},
+
+{name:"Control",value:160000000,cat:"Physical"},
+
+{name:"Tiger",value:130000000,cat:"Physical"},
+
+{name:"Yeti",value:120000000,cat:"Physical"},
+
+{name:"Gas",value:60000000,cat:"Physical"},
+
+{name:"Dough",value:30000000,cat:"Physical"},
+
+{name:"T-Rex",value:20000000,cat:"Physical"},
+
+{name:"Venom",value:20000000,cat:"Physical"},
+
+{name:"Spirit",value:10000000,cat:"Physical"},
+
+{name:"Mammoth",value:10000000,cat:"Physical"},
+
+{name:"Shadow",value:6500000,cat:"Physical"},
+
+{name:"Gravity",value:2000000,cat:"Physical"},
+
+{name:"Buddha",value:10000000,cat:"Physical"},
+
+{name:"Portal",value:10000000,cat:"Physical"},
+
+{name:"Blizzard",value:5000000,cat:"Physical"},
+
+{name:"Rumble",value:7000000,cat:"Physical"},
+
+{name:"Sound",value:4000000,cat:"Physical"},
+
+{name:"Phoenix",value:2750000,cat:"Physical"},
+
+{name:"Spider",value:1500000,cat:"Physical"},
+
+{name:"Love",value:1300000,cat:"Physical"},
+
+{name:"Quake",value:1000000,cat:"Physical"},
+
+{name:"Magma",value:1500000,cat:"Physical"},
+
+{name:"Light",value:900000,cat:"Physical"},
+
+{name:"Ghost",value:500000,cat:"Physical"},
+
+{name:"Rubber",value:400000,cat:"Physical"},
+
+{name:"Barrier",value:250000,cat:"Physical"},
+
+{name:"Diamond",value:200000,cat:"Physical"},
+
+{name:"Dark",value:350000,cat:"Physical"},
+
+{name:"Ice",value:300000,cat:"Physical"},
+
+{name:"Sand",value:250000,cat:"Physical"},
+
+{name:"Flame",value:200000,cat:"Physical"},
+
+{name:"Falcon",value:150000,cat:"Physical"},
+
+{name:"Smoke",value:100000,cat:"Physical"},
+
+{name:"Spike",value:60000,cat:"Physical"},
+
+{name:"Spring",value:50000,cat:"Physical"},
+
+{name:"Chop",value:40000,cat:"Physical"},
+
+{name:"Spin",value:30000,cat:"Physical"},
+
+{name:"Rocket",value:20000,cat:"Physical"},
+
+{name:"Bomb",value:10000,cat:"Physical"},
+
+
+/* ================= GAMEPASSES ================= */
+
+{name:"Fruit Notifier",value:4450000000,cat:"Gamepass",demand:"9/10",robux:"2,700 Robux"},
+
+{name:"Mythical Scrolls",value:1600000000,cat:"Gamepass",demand:"4-5/10",robux:"1,500 Robux"},
+
+{name:"Dark Blade",value:1150000000,cat:"Gamepass",demand:"9/10",robux:"1,200 Robux"},
+
+{name:"Legendary Scrolls",value:725000000,cat:"Gamepass",demand:"3-4/10",robux:"800 Robux"},
+
+{name:"+1 Fruit Storage",value:450000000,cat:"Gamepass",demand:"10/10",robux:"400 Robux"},
+
+{name:"2x Mastery",value:465000000,cat:"Gamepass",demand:"9/10",robux:"450 Robux"},
+
+{name:"2x Money",value:465000000,cat:"Gamepass",demand:"9/10",robux:"450 Robux"},
+
+{name:"2x Drop Chance",value:300000000,cat:"Gamepass",demand:"7/10",robux:"350 Robux"},
+
+{name:"Fast Boats",value:300000000,cat:"Gamepass",demand:"6/10",robux:"350 Robux"}
+
+];
+
+
+let yourOffer=[];
+let theirOffer=[];
+let currentCategory="All";
+let currentSide="your";
+
+
+/* =========================================================
+FORMAT
+========================================================= */
+
+function formatValue(n){
+
+ if(n>=1000000000)
+  return (n/1000000000).toFixed(2)+"B";
+
+ if(n>=1000000)
+  return (n/1000000).toFixed(2)+"M";
+
+ if(n>=1000)
+  return (n/1000).toFixed(1)+"K";
+
+ return n.toLocaleString();
+
+}
+
+
+/* =========================================================
+SEARCH
+========================================================= */
+
+const search=
+document.getElementById("search");
+
+const results=
+document.getElementById("results");
+
+
+search.addEventListener("input",()=>{
+
+ const q=search.value.toLowerCase().trim();
+
+ results.innerHTML="";
+
+ if(!q)return;
+
+ const matches=
+ database
+ .filter(item=>{
+
+  const categoryMatch=
+   currentCategory==="All" ||
+   item.cat===currentCategory;
+
+  return categoryMatch &&
+   item.name.toLowerCase().includes(q);
+
+ })
+ .slice(0,15);
+
+
+ matches.forEach(item=>{
+
+  const div=document.createElement("div");
+
+  div.className="resultItem";
+
+  div.innerHTML=`
+
+   <div class="resultLeft">
+
+    <strong>${item.name}</strong>
+
+    <small>
+     ${item.cat}
+     ${item.demand ? " • Demand "+item.demand : ""}
+     ${item.robux ? " • "+item.robux : ""}
+    </small>
+
+   </div>
+
+   <div class="resultValue">
+    ${formatValue(item.value)}
+   </div>
+
+  `;
+
+  div.onclick=()=>{
+
+   addItem(item);
+
+   search.value="";
+   results.innerHTML="";
+
+  };
+
+  results.appendChild(div);
+
+ });
+
+});
+
+
+/* =========================================================
+CATEGORY
+========================================================= */
+
+document.querySelectorAll(".catBtn")
+.forEach(btn=>{
+
+ btn.onclick=()=>{
+
+  document
+   .querySelectorAll(".catBtn")
+   .forEach(x=>x.classList.remove("active"));
+
+  btn.classList.add("active");
+
+  currentCategory=
+   btn.dataset.cat;
+
+  search.dispatchEvent(
+   new Event("input")
+  );
+
+ };
+
+});
+
+
+/* =========================================================
+ADD
+========================================================= */
+
+function addItem(item){
+
+ if(currentSide==="your")
+  yourOffer.push(item);
+
+ else
+  theirOffer.push(item);
+
+ render();
+
+}
+
+
+/* =========================================================
+REMOVE
+========================================================= */
+
+function removeItem(side,index){
+
+ if(side==="your")
+  yourOffer.splice(index,1);
+
+ else
+  theirOffer.splice(index,1);
+
+ render();
+
+}
+
+
+/* =========================================================
+CLEAR
+========================================================= */
+
+function clearSide(side){
+
+ if(side==="your")
+  yourOffer=[];
+
+ else
+  theirOffer=[];
+
+ render();
+
+}
+
+
+/* =========================================================
+TOTAL
+========================================================= */
+
+function total(list){
+
+ return list.reduce(
+  (sum,item)=>sum+item.value,
+  0
+ );
+
+}
+
+
+/* =========================================================
+RENDER BOARD
+========================================================= */
+
+function renderBoard(element,list,side){
+
+ element.innerHTML="";
+
+ if(list.length===0){
+
+  element.innerHTML=`
+   <div class="empty">
+    Search above and select an item.
+   </div>
+  `;
+
+  return;
+
+ }
+
+
+ list.forEach((item,index)=>{
+
+  const div=
+   document.createElement("div");
+
+  div.className="tradeItem";
+
+  div.innerHTML=`
+
+   <div>
+
+    <div class="tradeName">
+     ${item.name}
+    </div>
+
+    <div class="tradeType">
+     ${item.cat}
+    </div>
+
+   </div>
+
+   <div class="tradeItemValue">
+    ${formatValue(item.value)}
+   </div>
+
+   <button class="removeBtn">
+    ×
+   </button>
+
+  `;
+
+  div.querySelector(".removeBtn")
+  .onclick=()=>{
+   removeItem(side,index);
+  };
+
+  element.appendChild(div);
+
+ });
+
+}
+
+
+/* =========================================================
+RENDER
+========================================================= */
+
+function render(){
+
+ const your=
+  document.getElementById("yourOffer");
+
+ const their=
+  document.getElementById("theirOffer");
+
+ renderBoard(
+  your,
+  yourOffer,
+  "your"
+ );
+
+ renderBoard(
+  their,
+  theirOffer,
+  "their"
+ );
+
+
+ const yt=total(yourOffer);
+ const tt=total(theirOffer);
+
+
+ document.getElementById("yourTotal")
+ .textContent=formatValue(yt);
+
+ document.getElementById("theirTotal")
+ .textContent=formatValue(tt);
+
+
+ calculateTrade();
+
+}
+
+
+/* =========================================================
+TRADE RESULT
+========================================================= */
+
+function calculateTrade(){
+
+ const yt=total(yourOffer);
+ const tt=total(theirOffer);
+
+ const result=
+  document.getElementById("tradeResult");
+
+ const difference=
+  document.getElementById("difference");
+
+
+ if(yt===0 && tt===0){
+
+  result.textContent="FAIR";
+  result.className="resultWord fair";
+
+  difference.textContent=
+   "Add items to both sides to check the trade.";
+
+  return;
+
+ }
+
+
+ if(yt===0 || tt===0){
+
+  result.textContent="—";
+  result.className="resultWord fair";
+
+  difference.textContent=
+   "Add an item to both sides.";
+
+  return;
+
+ }
+
+
+ const diff=tt-yt;
+
+ const average=(tt+yt)/2;
+
+ const tolerance=average*.05;
+
+
+ if(Math.abs(diff)<=tolerance){
+
+  result.textContent="FAIR";
+  result.className="resultWord fair";
+
+  difference.textContent=
+   "The two offers are within approximately 5% of each other.";
+
+ }
+
+ else if(diff>0){
+
+  result.textContent="WIN";
+  result.className="resultWord win";
+
+  difference.textContent=
+   "You receive approximately "+
+   formatValue(diff)+
+   " more trading value.";
+
+ }
+
+ else{
+
+  result.textContent="LOSS";
+  result.className="resultWord loss";
+
+  difference.textContent=
+   "You give approximately "+
+   formatValue(Math.abs(diff))+
+   " more trading value.";
+
+ }
+
+}
+
+
+/* =========================================================
+CLICK OUTSIDE SEARCH
+========================================================= */
+
+document.addEventListener("click",e=>{
+
+ if(!e.target.closest(".searchWrap"))
+  results.innerHTML="";
+
+});
+
+
+/* =========================================================
+CLICKING A BOARD MAKES IT ACTIVE
+========================================================= */
+
+document
+ .querySelectorAll(".tradeBoard")
+ .forEach((board,index)=>{
+
+  board.addEventListener("click",()=>{
+
+   currentSide=
+    index===0 ? "your" : "their";
+
+  });
+
+ });
+
+
+render();
+
+</script>
+
+</body>
+</html>
